@@ -1,0 +1,50 @@
+﻿<Metro:MetroWindow x:Class="DataView_48V.Views.SerialPortWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:DataView_48V.Views"
+        xmlns:Controls="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
+        xmlns:Metro="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
+        xmlns:materialDesign ="http://materialdesigninxaml.net/winfx/xaml/themes"
+        mc:Ignorable="d" WindowStartupLocation="CenterOwner" ResizeMode="NoResize" WindowTitleBrush="{DynamicResource MainColor}"
+        Title="串口设置" Height="320" Width="350" Loaded="MetroWindow_Loaded" EnableDWMDropShadow="True">
+    <Metro:MetroWindow.IconTemplate>
+        <DataTemplate>
+            <Grid Width="{TemplateBinding Width}"
+                 Height="{TemplateBinding Height}"
+                 Background="Transparent" Margin="3,2,0,3">
+                <materialDesign:PackIcon Kind="BugReport" Width="Auto" Height="Auto"/>
+            </Grid>
+        </DataTemplate>
+    </Metro:MetroWindow.IconTemplate>
+    <Grid x:Name="PortGrid" Margin="25,15,25,10">
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition />
+            <RowDefinition />
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" MinWidth="80"/>
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="端口号:" VerticalAlignment="Center"/>
+        <ComboBox Grid.Row="0" Grid.Column="1" x:Name="comComboBox" Margin="5" DropDownOpened="ComboBox_Port_DropDownOpened" VerticalAlignment="Center"/>
+
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="波特率:" VerticalAlignment="Center"/>
+        <ComboBox Grid.Row="1" Grid.Column="1" x:Name="baudrateComboBox" Margin="5" VerticalAlignment="Center"/>
+
+        <TextBlock Grid.Row="2" Grid.Column="0" Text="数据位:" VerticalAlignment="Center"/>
+        <ComboBox  Grid.Row="2" Grid.Column="1" x:Name="dataBitsComboBox" Margin="5" VerticalAlignment="Center"/>
+
+        <TextBlock Grid.Row="3" Grid.Column="0" Text="停止位:" VerticalAlignment="Center"/>
+        <ComboBox  Grid.Row="3" Grid.Column="1" x:Name="stopBitsComboBox" Margin="5" VerticalAlignment="Center" />
+
+        <TextBlock Grid.Row="4" Grid.Column="0" Text="校验:" VerticalAlignment="Center"/>
+        <ComboBox x:Name="parityComboBox" Grid.Row="4" Grid.Column="1" Margin="5" SelectedIndex="0" VerticalAlignment="Center" />
+        <Button Grid.Row="5" Grid.Column="1" Content="确定并启动"  Height="27" HorizontalAlignment="Right" Click="OK_Click"/>
+    </Grid>
+</Metro:MetroWindow>

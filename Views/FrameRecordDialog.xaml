@@ -1,0 +1,91 @@
+﻿<Metro:MetroWindow x:Class="DataView_48V.Views.FrameRecordDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:Metro="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
+        xmlns:materialDesign ="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core"
+        xmlns:controls="clr-namespace:DataView_48V.Controls" 
+        materialDesign:ShadowAssist.CacheMode="{x:Null}" 
+        materialDesign:ShadowAssist.ShadowDepth="Depth3"
+        Title="通信记录" Height="615" Width="800" Loaded="Window_Loaded" WindowStartupLocation="CenterOwner" Closed="Window_Closed">
+    <Metro:MetroWindow.IconTemplate>
+        <DataTemplate>
+            <Image Source="../monitor.ico"/>
+        </DataTemplate>
+    </Metro:MetroWindow.IconTemplate>
+    <Grid x:Name="mainGrid">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <ListBox x:Name="frameLogListBox" Grid.Row="0"  Margin="10" BorderBrush="Transparent">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border BorderThickness="1" BorderBrush="Gray" Padding="5" Margin="5" CornerRadius="5">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                            </Grid.RowDefinitions>
+                            <Grid.Resources>
+                                <Style TargetType="TextBox">
+                                    <Setter Property="FontSize" Value="14"/>
+                                    <Setter Property="Margin" Value="5"/>
+                                    <Setter Property="IsReadOnly" Value="True"/>
+                                </Style>
+                            </Grid.Resources>
+                            <TextBlock Grid.Row="0" Margin="3,3,3,0" Padding="3"
+                                       Text="{Binding ReqInfoText}"/>
+                            <TextBox Grid.Row="1" BorderBrush="LightGray"
+                                     Text="{Binding RequestText}" />
+
+                            <TextBlock Grid.Row="2" Margin="3,10,3,0" Padding="3"
+                                       Text="{Binding AckInfoText}" >
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Path=IsAckError}" Value="True">
+                                                <Setter Property="Foreground"  Value="Red"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+
+                            <TextBox Grid.Row="3" BorderBrush="LightGray"
+                                     Text="{Binding ResponseText}" />
+
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <Grid Grid.Row="1" Margin="10" >
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.5*"></ColumnDefinition>
+                <ColumnDefinition Width="*"></ColumnDefinition>
+                <ColumnDefinition Width="*"></ColumnDefinition>
+                <ColumnDefinition Width="*"></ColumnDefinition>
+                <ColumnDefinition Width="*"></ColumnDefinition>
+            </Grid.ColumnDefinitions>
+
+            <controls:BulletCheckBox Grid.Column="0" VerticalAlignment="Center"  x:Name="RollCheckBox"
+                     Text="暂停" CheckedText="滚动"  HorizontalAlignment="Center"
+                      IsChecked="{Binding LogFrameEnable,Mode=OneWayToSource}"  Height="28"/>
+
+            <Button x:Name="saveButton" Grid.Column="2"  HorizontalAlignment="Right"  MinWidth="100"            
+                    Content="另存为" Click="saveButton_Click"/>
+
+            <Button x:Name="clearButton" Grid.Column="3"  HorizontalAlignment="Right"  MinWidth="100"                        
+                    Content="清除" Click="clearButton_Click" />
+
+            <Button x:Name="closeButton" Grid.Column="4" HorizontalAlignment="Right" MinWidth="100"                
+                    Content="退出" Click="closeButton_Click" />
+        </Grid>
+
+    </Grid>
+</Metro:MetroWindow>
