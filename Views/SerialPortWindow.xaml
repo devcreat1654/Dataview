@@ -26,6 +26,7 @@
             <RowDefinition/>
             <RowDefinition/>
             <RowDefinition />
+            <RowDefinition />
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="Auto" MinWidth="80"/>
@@ -45,6 +46,9 @@
 
         <TextBlock Grid.Row="4" Grid.Column="0" Text="校验:" VerticalAlignment="Center"/>
         <ComboBox x:Name="parityComboBox" Grid.Row="4" Grid.Column="1" Margin="5" SelectedIndex="0" VerticalAlignment="Center" />
-        <Button Grid.Row="5" Grid.Column="1" Content="确定并启动"  Height="27" HorizontalAlignment="Right" Click="OK_Click"/>
+
+        <TextBlock Grid.Row="5" Grid.Column="0" Text="超时(ms):" VerticalAlignment="Center"/>
+        <TextBox x:Name="timeOutTextBox"  Grid.Row="5" Grid.Column="1" Margin="5" InputMethod.IsInputMethodEnabled="False"  PreviewTextInput="TextBox_PreviewTextInput" VerticalAlignment="Center"/>
+        <Button Grid.Row="6" Grid.Column="1" Content="确定" Margin="5,0,10,0"  Height="27" HorizontalAlignment="Right" Click="OK_Click"/>
     </Grid>
 </Metro:MetroWindow>
