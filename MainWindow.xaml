@@ -13,7 +13,7 @@
         materialDesign:ShadowAssist.CacheMode="{x:Null}" 
         materialDesign:ShadowAssist.ShadowDepth="Depth3" WindowStartupLocation="CenterScreen"
         Loaded="MetroWindow_Loaded" Closing="MetroWindow_Closing" Closed="MetroWindow_Closed"
-       TitleCharacterCasing="Normal" TitleCaps="False" Height="720" Width="1220"
+       TitleCharacterCasing="Normal" TitleCaps="False" Height="645" Width="1220"
         Title="48V数据监测">
     <Metro:MetroWindow.IconTemplate>
         <DataTemplate>
