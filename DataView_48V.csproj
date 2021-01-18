@@ -98,6 +98,9 @@
     <Compile Include="DataModel\PackDataModel.cs" />
     <Compile Include="ProtocolCore\RTUDataFrame.cs" />
     <Compile Include="ViewModel\MainViewModel.cs" />
+    <Compile Include="Views\ControlWindow.xaml.cs">
+      <DependentUpon>ControlWindow.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\FrameRecordDialog.xaml.cs">
       <DependentUpon>FrameRecordDialog.xaml</DependentUpon>
     </Compile>
@@ -123,6 +126,10 @@
       <DependentUpon>MainWindow.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
+    <Page Include="Views\ControlWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Views\FrameRecordDialog.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>

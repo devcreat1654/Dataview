@@ -83,18 +83,13 @@
 
                         <Separator />
 
-                        <Button x:Name="btnSleepControl" ToolTip="休眠控制" Margin="5,0,0,0" Command="{Binding SleepBMSCommand}">
+                        <Button x:Name="btnControl" ToolTip="控制窗体" Margin="5,0,0,0"  Click="btnControl_Click">
                             <StackPanel Orientation="Horizontal" >
-                                <materialDesign:PackIcon Kind="Sleep"/>
-                                <TextBlock Text="休眠控制" VerticalAlignment="Center"/>
+                                <materialDesign:PackIcon Kind="CarCruiseControl"/>
+                                <TextBlock Text="控制窗体" VerticalAlignment="Center"/>
                             </StackPanel>
                         </Button>
-                        <Button x:Name="btnAwakenControl" ToolTip="唤醒控制" Margin="5,0,0,0" Command="{Binding AwakenBMSCommand}">
-                            <StackPanel Orientation="Horizontal" >
-                                <materialDesign:PackIcon Kind="Resistor"/>
-                                <TextBlock Text="唤醒控制" VerticalAlignment="Center"/>
-                            </StackPanel>
-                        </Button>
+                        
                     </ToolBar>
                 </ToolBarTray>
             </materialDesign:Card>

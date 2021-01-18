@@ -1,0 +1,66 @@
+﻿<Metro:MetroWindow x:Class="DataView_48V.Views.ControlWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:Metro="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
+        xmlns:materialDesign ="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:DataView_48V.Views"
+        mc:Ignorable="d" WindowStartupLocation="CenterOwner"
+        materialDesign:ShadowAssist.CacheMode="{x:Null}" 
+        materialDesign:ShadowAssist.ShadowDepth="Depth3" Closed="MetroWindow_Closed" 
+        Title="控制窗体" Height="280" Width="300">
+    <Metro:MetroWindow.IconTemplate>
+        <DataTemplate>
+            <Image Source="../monitor.ico"/>
+        </DataTemplate>
+    </Metro:MetroWindow.IconTemplate>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="30,10,20,10">
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="充电MOS使能" Margin="5" Grid.Row="0" VerticalAlignment="Center"/>
+            <TextBlock Text="放电MOS使能" Margin="5" Grid.Row="1" VerticalAlignment="Center"/>
+            <TextBlock Text="充电MOS控制" Margin="5" Grid.Row="2" VerticalAlignment="Center"/>
+            <TextBlock Text="放电MOS控制" Margin="5" Grid.Row="3" VerticalAlignment="Center"/>
+            <TextBlock Text="休眠控制" Margin="5" Grid.Row="4" VerticalAlignment="Center"/>
+            <TextBox x:Name="TxbAwaken" Grid.Row="5" Margin="5"                Style="{StaticResource MaterialDesignFloatingHintTextBox}"                materialDesign:HintAssist.Hint="唤醒周期"                Text="{Binding AwakenTimeData,Mode=OneWayToSource, UpdateSourceTrigger=PropertyChanged}"                VerticalAlignment="Center" />
+
+            <ToggleButton x:Name="TlbChgMosEnable" Margin="30,0,0,0" Command="{Binding EnableChgMOSCommand}" Grid.Column="1"
+                      CommandParameter="{Binding RelativeSource={RelativeSource Mode=Self}, Path=IsChecked}" HorizontalAlignment="Left"
+                          Style="{StaticResource MaterialDesignSwitchDarkToggleButton}" ToolTip="充电MOS使能"/>
+
+            <ToggleButton x:Name="TlbDisChgMosEnable" Margin="30,0,0,0" Command="{Binding EnableDisChgMOSCommand}" Grid.Row="1" Grid.Column="1"
+                      CommandParameter="{Binding RelativeSource={RelativeSource Mode=Self}, Path=IsChecked}" HorizontalAlignment="Left"
+                          Style="{StaticResource MaterialDesignSwitchDarkToggleButton}" ToolTip="放电MOS使能"/>
+
+            <ToggleButton x:Name="TlbChgMosControl" Margin="30,0,0,0" Command="{Binding ControlChgMOSCommand}" Grid.Column="1" Grid.Row="2"
+                      CommandParameter="{Binding RelativeSource={RelativeSource Mode=Self}, Path=IsChecked}" HorizontalAlignment="Left"
+                          Style="{StaticResource MaterialDesignSwitchDarkToggleButton}" ToolTip="充电MOS控制"/>
+
+            <ToggleButton x:Name="TlbDisChgMosControl" Margin="30,0,0,0" Command="{Binding ControlDisChgMOSCommand}" Grid.Row="3" Grid.Column="1"
+                      CommandParameter="{Binding RelativeSource={RelativeSource Mode=Self}, Path=IsChecked}" HorizontalAlignment="Left"
+                          Style="{StaticResource MaterialDesignSwitchDarkToggleButton}" ToolTip="放电MOS控制"/>
+
+            <Button x:Name="btnSleepControl" ToolTip="休眠控制" Margin="30,0,0,0" Width="60" Height="25" HorizontalAlignment="Left"
+                    Grid.Row="4" Grid.Column="1" Command="{Binding SleepBMSCommand}">
+                <materialDesign:PackIcon Kind="Sleep"/>
+            </Button>
+
+            <Button x:Name="btAwakenControl" Content="设置" Margin="30,0,0,0" Width="60" Height="25" HorizontalAlignment="Left"
+                    Grid.Row="5" Grid.Column="1" Command="{Binding AwakenTimeCommand}">
+            </Button>
+
+        </Grid>
+    </ScrollViewer>
+</Metro:MetroWindow>
