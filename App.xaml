@@ -25,6 +25,7 @@
                 <ResourceDictionary Source="Controls\ZGCheckBox.xaml" />
             </ResourceDictionary.MergedDictionaries>
 
+            <common:BooleanConverter x:Key="bc"/>
             <common:ReverseConverter x:Key="ReverseConverter"/>
             <common:VisibilityConverter x:Key="vc"/>
 

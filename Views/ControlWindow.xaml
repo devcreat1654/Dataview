@@ -6,16 +6,46 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:DataView_48V.Views"
+        xmlns:common="clr-namespace:DataView_48V.Common"
         mc:Ignorable="d" WindowStartupLocation="CenterOwner"
         materialDesign:ShadowAssist.CacheMode="{x:Null}" 
         materialDesign:ShadowAssist.ShadowDepth="Depth3" Closed="MetroWindow_Closed" 
-        Title="控制窗体" Height="280" Width="300">
+        Title="控制窗体" Height="350" Width="340">
     <Metro:MetroWindow.IconTemplate>
         <DataTemplate>
             <Image Source="../monitor.ico"/>
         </DataTemplate>
     </Metro:MetroWindow.IconTemplate>
-    <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <Metro:MetroWindow.Resources>
+        <DataTemplate x:Key="OnOffTemplate">
+            <ToggleButton  Margin="0,0,30,0"  Command="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Metro:MetroWindow}}, Path=DataContext.ControlCommand}" 
+                      CommandParameter="{Binding VarSqlKey}" HorizontalAlignment="Right" VerticalAlignment="Center" IsChecked="{Binding VarDataValue, Mode=OneWay, Converter={StaticResource bc}}"
+                          Style="{StaticResource MaterialDesignSwitchDarkToggleButton}" />
+        </DataTemplate>
+        <DataTemplate x:Key="NormalTemplate">
+            <Button Margin="0,0,30,0" Width="40" Height="20" HorizontalAlignment="Right"  VerticalAlignment="Center" 
+                    Command="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Metro:MetroWindow}}, Path=DataContext.ControlCommand}"
+                    CommandParameter="{Binding VarSqlKey}">
+                <materialDesign:PackIcon Kind="Download" Width="18" Height="18" HorizontalAlignment="Center"/>
+            </Button>
+        </DataTemplate>
+        <DataTemplate x:Key="DigitalTemplate">
+            <StackPanel Margin="0,0,30,0"  Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right" >
+                <TextBox Text="{Binding VarDataValue,Mode=OneWayToSource, UpdateSourceTrigger=PropertyChanged}" Width="70" VerticalAlignment="Center"/>
+                <Button Width="40" Height="20" 
+                        Command="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Metro:MetroWindow}}, Path=DataContext.ControlCommand}"
+                        CommandParameter="{Binding VarSqlKey}">
+                    <materialDesign:PackIcon Kind="Download" Width="18" Height="18" HorizontalAlignment="Center"/>
+                </Button>
+            </StackPanel>
+        </DataTemplate>
+        <common:OperateSelector x:Key="OperateSelector"
+                                               OnOffTemplate="{StaticResource OnOffTemplate}"
+                                               NormalTemplate="{StaticResource NormalTemplate}"
+                                               DigitalTemplate="{StaticResource DigitalTemplate}" />
+
+    </Metro:MetroWindow.Resources>
+    <!--<ScrollViewer VerticalScrollBarVisibility="Auto">
         <Grid Margin="30,10,20,10">
             <Grid.RowDefinitions>
                 <RowDefinition/>
@@ -34,7 +64,11 @@
             <TextBlock Text="充电MOS控制" Margin="5" Grid.Row="2" VerticalAlignment="Center"/>
             <TextBlock Text="放电MOS控制" Margin="5" Grid.Row="3" VerticalAlignment="Center"/>
             <TextBlock Text="休眠控制" Margin="5" Grid.Row="4" VerticalAlignment="Center"/>
-            <TextBox x:Name="TxbAwaken" Grid.Row="5" Margin="5"                Style="{StaticResource MaterialDesignFloatingHintTextBox}"                materialDesign:HintAssist.Hint="唤醒周期"                Text="{Binding AwakenTimeData,Mode=OneWayToSource, UpdateSourceTrigger=PropertyChanged}"                VerticalAlignment="Center" />
+            <TextBox x:Name="TxbAwaken" Grid.Row="5" Margin="5"
+                Style="{StaticResource MaterialDesignFloatingHintTextBox}"
+                materialDesign:HintAssist.Hint="唤醒周期"
+                Text="{Binding AwakenTimeData,Mode=OneWayToSource, UpdateSourceTrigger=PropertyChanged}"
+                VerticalAlignment="Center" />
 
             <ToggleButton x:Name="TlbChgMosEnable" Margin="30,0,0,0" Command="{Binding EnableChgMOSCommand}" Grid.Column="1"
                       CommandParameter="{Binding RelativeSource={RelativeSource Mode=Self}, Path=IsChecked}" HorizontalAlignment="Left"
@@ -62,5 +96,13 @@
             </Button>
 
         </Grid>
-    </ScrollViewer>
+    </ScrollViewer>-->
+    <DataGrid Grid.Row="1" x:Name="ControlListView" GridLinesVisibility="Horizontal"  Margin="25,10,25,10" CanUserSortColumns="False"
+                              CanUserAddRows="False"  materialDesign:DataGridAssist.CellPadding="5" materialDesign:DataGridAssist.ColumnHeaderPadding="3" AutoGenerateColumns="False">
+        <DataGrid.Columns>
+            <DataGridTextColumn Header="名称" Width="130"  IsReadOnly="True" Binding="{Binding VarName}"/>
+            <DataGridTemplateColumn Header="操作" Width="1*" CellTemplateSelector="{StaticResource OperateSelector}">
+            </DataGridTemplateColumn>
+        </DataGrid.Columns>
+    </DataGrid>
 </Metro:MetroWindow>
