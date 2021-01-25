@@ -113,7 +113,7 @@
                             <materialDesign:PackIcon Kind="BookOpenOutline" Foreground="{StaticResource MainColor}" VerticalAlignment="Center" Margin="2"  Height="22" Width="22"/>
                             <TextBlock Text="主要信息"  Foreground="{StaticResource MainColor}" VerticalAlignment="Center" FontSize="16" Margin="2" />
                         </StackPanel>
-                        <DataGrid Grid.Row="1" x:Name="MainInfoListView" ItemsSource="{Binding MainInfoList}" GridLinesVisibility="Horizontal"  Margin="-1" CanUserSortColumns="False"
+                        <DataGrid Grid.Row="1" x:Name="MainInfoListView" RowStyle="{StaticResource SelfGridRowStyle}" ItemsSource="{Binding MainInfoList}" GridLinesVisibility="Horizontal"  Margin="-1" CanUserSortColumns="False"
                               CanUserAddRows="False" materialDesign:DataGridAssist.CellPadding="5" materialDesign:DataGridAssist.ColumnHeaderPadding="3"  AutoGenerateColumns="False">
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="名称" Width="1.2*"  IsReadOnly="True" Binding="{Binding VarNameUnit}"/>
@@ -135,7 +135,7 @@
                             <materialDesign:PackIcon Kind="StateMachine" Foreground="{StaticResource MainColor}" VerticalAlignment="Center" Margin="2"  Height="22" Width="22"/>
                             <TextBlock Text="状态信息"  Foreground="{StaticResource MainColor}" VerticalAlignment="Center" FontSize="16" Margin="2" />
                         </StackPanel>
-                        <DataGrid Grid.Row="1" x:Name="StatusInfoListView" ItemsSource="{Binding StatusList}" GridLinesVisibility="Horizontal"  Margin="-1" CanUserSortColumns="False"
+                        <DataGrid Grid.Row="1" x:Name="StatusInfoListView" RowStyle="{StaticResource SelfGridRowStyle}" ItemsSource="{Binding StatusList}" GridLinesVisibility="Horizontal"  Margin="-1" CanUserSortColumns="False"
                               CanUserAddRows="False" materialDesign:DataGridAssist.CellPadding="5" materialDesign:DataGridAssist.ColumnHeaderPadding="3" AutoGenerateColumns="False">
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="名称" Width="1.2*"  IsReadOnly="True" Binding="{Binding VarName}"/>
@@ -157,7 +157,7 @@
                             <materialDesign:PackIcon Kind="Battery100" Foreground="{StaticResource MainColor}" VerticalAlignment="Center" Margin="2"  Height="22" Width="22"/>
                             <TextBlock Text="电芯电压"  Foreground="{StaticResource MainColor}" VerticalAlignment="Center" FontSize="16" Margin="2" />
                         </StackPanel>
-                        <DataGrid Grid.Row="1" x:Name="CellVInfoListView" ItemsSource="{Binding CellVList}" GridLinesVisibility="Horizontal"  Margin="-1" CanUserSortColumns="False"
+                        <DataGrid Grid.Row="1" x:Name="CellVInfoListView" RowStyle="{StaticResource SelfGridRowStyle}" ItemsSource="{Binding CellVList}" GridLinesVisibility="Horizontal"  Margin="-1" CanUserSortColumns="False"
                               CanUserAddRows="False" materialDesign:DataGridAssist.CellPadding="5" materialDesign:DataGridAssist.ColumnHeaderPadding="3"  AutoGenerateColumns="False">
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="名称" Width="1.2*"  IsReadOnly="True" Binding="{Binding VarNameUnit}"/>
@@ -179,7 +179,7 @@
                             <materialDesign:PackIcon Kind="TemperatureCelsius" Foreground="{StaticResource MainColor}" VerticalAlignment="Center" Margin="2"  Height="22" Width="22"/>
                             <TextBlock Text="电芯温度"  Foreground="{StaticResource MainColor}" VerticalAlignment="Center" FontSize="16" Margin="2" />
                         </StackPanel>
-                        <DataGrid Grid.Row="1" x:Name="CellTInfoListView" ItemsSource="{Binding CellTList}" GridLinesVisibility="Horizontal"  Margin="-1" CanUserSortColumns="False"
+                        <DataGrid Grid.Row="1" x:Name="CellTInfoListView" RowStyle="{StaticResource SelfGridRowStyle}" ItemsSource="{Binding CellTList}" GridLinesVisibility="Horizontal"  Margin="-1" CanUserSortColumns="False"
                               CanUserAddRows="False" materialDesign:DataGridAssist.CellPadding="5" materialDesign:DataGridAssist.ColumnHeaderPadding="3" AutoGenerateColumns="False">
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="名称" Width="1.2*"  IsReadOnly="True" Binding="{Binding VarNameUnit}"/>

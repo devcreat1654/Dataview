@@ -53,6 +53,15 @@
                 <Setter Property="Background" Value="Transparent"/>
             </Style>
 
+            <!--DataGridRowParaStyle-->
+            <Style x:Key="SelfGridRowStyle" BasedOn="{StaticResource  MaterialDesignDataGridRow}"  TargetType="DataGridRow">
+                <Style.Triggers>
+                    <DataTrigger Value="False" Binding="{Binding Path=VarIsDisplay}">
+                        <Setter Property="Visibility" Value="Collapsed"></Setter>
+                    </DataTrigger>
+
+                </Style.Triggers>
+            </Style>
         </ResourceDictionary>
     </Application.Resources>
 </Application>
