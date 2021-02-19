@@ -31,7 +31,7 @@
         </DataTemplate>
         <DataTemplate x:Key="DigitalTemplate">
             <StackPanel Margin="0,0,30,0"  Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right" >
-                <TextBox Text="{Binding VarDataValue,Mode=OneWayToSource, UpdateSourceTrigger=PropertyChanged}" Width="70" VerticalAlignment="Center"/>
+                <TextBox Text="{Binding VarWriteDataValue,Mode=OneWayToSource, UpdateSourceTrigger=PropertyChanged}" Width="70" VerticalAlignment="Center"/>
                 <Button Width="40" Height="20" 
                         Command="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Metro:MetroWindow}}, Path=DataContext.ControlCommand}"
                         CommandParameter="{Binding VarSqlKey}">
