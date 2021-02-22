@@ -10,7 +10,7 @@
         mc:Ignorable="d" WindowStartupLocation="CenterOwner"
         materialDesign:ShadowAssist.CacheMode="{x:Null}" 
         materialDesign:ShadowAssist.ShadowDepth="Depth3" Closed="MetroWindow_Closed" 
-        Title="控制窗体" Height="350" Width="340">
+        Title="控制窗体" Height="420" Width="340">
     <Metro:MetroWindow.IconTemplate>
         <DataTemplate>
             <Image Source="../monitor.ico"/>
@@ -98,7 +98,8 @@
         </Grid>
     </ScrollViewer>-->
     <DataGrid Grid.Row="1" x:Name="ControlListView" GridLinesVisibility="Horizontal"  Margin="25,10,25,10" CanUserSortColumns="False"
-                              CanUserAddRows="False"  materialDesign:DataGridAssist.CellPadding="5" materialDesign:DataGridAssist.ColumnHeaderPadding="3" AutoGenerateColumns="False">
+                              CanUserAddRows="False"  materialDesign:DataGridAssist.CellPadding="5" RowStyle="{StaticResource SelfGridRowStyle}"
+              materialDesign:DataGridAssist.ColumnHeaderPadding="3" AutoGenerateColumns="False">
         <DataGrid.Columns>
             <DataGridTextColumn Header="名称" Width="130"  IsReadOnly="True" Binding="{Binding VarName}"/>
             <DataGridTemplateColumn Header="操作" Width="1*" CellTemplateSelector="{StaticResource OperateSelector}">

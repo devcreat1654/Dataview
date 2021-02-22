@@ -162,6 +162,7 @@
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="名称" Width="1.2*"  IsReadOnly="True" Binding="{Binding VarNameUnit}"/>
                                 <DataGridTextColumn Header="值" Width="1*"  IsReadOnly="True"  Binding="{Binding VarDataValueStr}"/>
+                                <DataGridTextColumn Header="状态" Width="80"  IsReadOnly="True"  Binding="{Binding VarStatusInfo}"/>
                             </DataGrid.Columns>
                         </DataGrid>
                     </Grid>
