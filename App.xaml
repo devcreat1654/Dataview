@@ -1,8 +1,8 @@
-﻿<Application x:Class="DataView_48V.App"
+﻿<Application x:Class="DataView.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:common="clr-namespace:DataView_48V.Common"
-             xmlns:local="clr-namespace:DataView_48V"
+             xmlns:common="clr-namespace:DataView.Common"
+             xmlns:local="clr-namespace:DataView"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
         <ResourceDictionary>
