@@ -10,7 +10,7 @@
         mc:Ignorable="d" WindowStartupLocation="CenterOwner"
         materialDesign:ShadowAssist.CacheMode="{x:Null}" 
         materialDesign:ShadowAssist.ShadowDepth="Depth3" Closed="MetroWindow_Closed" 
-        Title="控制窗体" Height="420" Width="340">
+        Title="控制窗体" Height="500" Width="450">
     <Metro:MetroWindow.IconTemplate>
         <DataTemplate>
             <Image Source="../monitor.ico"/>
@@ -19,7 +19,7 @@
     <Metro:MetroWindow.Resources>
         <DataTemplate x:Key="OnOffTemplate">
             <ToggleButton  Margin="0,0,30,0"  Command="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Metro:MetroWindow}}, Path=DataContext.ControlCommand}" 
-                      CommandParameter="{Binding VarSqlKey}" HorizontalAlignment="Right" VerticalAlignment="Center" IsChecked="{Binding VarDataValue, Mode=OneWay, Converter={StaticResource bc}}"
+                      CommandParameter="{Binding VarSqlKey}" HorizontalAlignment="Right" VerticalAlignment="Center" IsChecked="{Binding VarDataValue, Mode=TwoWay, Converter={StaticResource bc}}"
                           Style="{StaticResource MaterialDesignSwitchDarkToggleButton}" />
         </DataTemplate>
         <DataTemplate x:Key="NormalTemplate">
@@ -31,7 +31,17 @@
         </DataTemplate>
         <DataTemplate x:Key="DigitalTemplate">
             <StackPanel Margin="0,0,30,0"  Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right" >
-                <TextBox Text="{Binding VarWriteDataValue,Mode=OneWayToSource, UpdateSourceTrigger=PropertyChanged}" Width="70" VerticalAlignment="Center"/>
+                <TextBox Text="{Binding VarDataValue,Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" HorizontalContentAlignment="Center" Width="130" VerticalAlignment="Center"/>
+                <Button Width="40" Height="20" 
+                        Command="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Metro:MetroWindow}}, Path=DataContext.ControlCommand}"
+                        CommandParameter="{Binding VarSqlKey}">
+                    <materialDesign:PackIcon Kind="Download" Width="18" Height="18" HorizontalAlignment="Center"/>
+                </Button>
+            </StackPanel>
+        </DataTemplate>
+        <DataTemplate x:Key="DateTimeTemplate">
+            <StackPanel Margin="0,0,30,0"  Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right" >
+                <DatePickerTextBox  Text="{Binding VarDataValueStr,Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="130" HorizontalContentAlignment="Center" VerticalAlignment="Center"/>
                 <Button Width="40" Height="20" 
                         Command="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Metro:MetroWindow}}, Path=DataContext.ControlCommand}"
                         CommandParameter="{Binding VarSqlKey}">
@@ -42,7 +52,8 @@
         <common:OperateSelector x:Key="OperateSelector"
                                                OnOffTemplate="{StaticResource OnOffTemplate}"
                                                NormalTemplate="{StaticResource NormalTemplate}"
-                                               DigitalTemplate="{StaticResource DigitalTemplate}" />
+                                               DigitalTemplate="{StaticResource DigitalTemplate}"
+                                               DateTimeTemplate="{StaticResource DateTimeTemplate}"/>
 
     </Metro:MetroWindow.Resources>
     <!--<ScrollViewer VerticalScrollBarVisibility="Auto">
@@ -97,13 +108,23 @@
 
         </Grid>
     </ScrollViewer>-->
-    <DataGrid Grid.Row="1" x:Name="ControlListView" GridLinesVisibility="Horizontal"  Margin="25,10,25,10" CanUserSortColumns="False"
+    <Grid Margin="25,10,25,10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <Grid>
+            <CheckBox Content="同步更新" IsChecked="{Binding IsRefreshControlData, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Left"/>
+            <CheckBox Content="广播发送" IsChecked="{Binding IsAiringControl, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Right"/>
+        </Grid>
+        <DataGrid Grid.Row="1" x:Name="ControlListView" GridLinesVisibility="Horizontal"   CanUserSortColumns="False"
                               CanUserAddRows="False"  materialDesign:DataGridAssist.CellPadding="5" RowStyle="{StaticResource SelfGridRowStyle}"
               materialDesign:DataGridAssist.ColumnHeaderPadding="3" AutoGenerateColumns="False">
-        <DataGrid.Columns>
-            <DataGridTextColumn Header="名称" Width="130"  IsReadOnly="True" Binding="{Binding VarName}"/>
-            <DataGridTemplateColumn Header="操作" Width="1*" CellTemplateSelector="{StaticResource OperateSelector}">
-            </DataGridTemplateColumn>
-        </DataGrid.Columns>
-    </DataGrid>
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="名称" Width="130"  IsReadOnly="True" Binding="{Binding VarName}"/>
+                <DataGridTemplateColumn Header="操作" Width="1*" CellTemplateSelector="{StaticResource OperateSelector}">
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
 </Metro:MetroWindow>
