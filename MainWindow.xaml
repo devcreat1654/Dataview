@@ -1,4 +1,4 @@
-﻿<Metro:MetroWindow x:Class="DataView.MainWindow"
+<Metro:MetroWindow x:Class="DataView.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -94,102 +94,125 @@
                 </ToolBarTray>
             </materialDesign:Card>
             <Grid Margin="10" x:Name="MainGrid">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="12"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition/>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition/>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition/>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="12"/>
+                    <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
-                <materialDesign:Card VerticalAlignment="Stretch" Margin="2" materialDesign:ShadowAssist.ShadowDepth="Depth1" >
+
+                <!-- 左上：核心参数 -->
+                <materialDesign:Card Grid.Row="0" Grid.Column="0" Margin="2" materialDesign:ShadowAssist.ShadowDepth="Depth1">
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition/>
                         </Grid.RowDefinitions>
-                        <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="5,5,0,0">
-                            <materialDesign:PackIcon Kind="BookOpenOutline" Foreground="{StaticResource MainColor}" VerticalAlignment="Center" Margin="2"  Height="22" Width="22"/>
-                            <TextBlock Text="主要信息"  Foreground="{StaticResource MainColor}" VerticalAlignment="Center" FontSize="16" Margin="2" />
+                        <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="8,6,0,6">
+                            <materialDesign:PackIcon Kind="ChartLine" Foreground="{StaticResource MainColor}" Height="22" Width="22"/>
+                            <TextBlock Text="核心参数（调试）" Foreground="{StaticResource MainColor}" VerticalAlignment="Center" FontSize="16" Margin="6,0,0,0"/>
                         </StackPanel>
-                        <DataGrid Grid.Row="1" x:Name="MainInfoListView" RowStyle="{StaticResource SelfGridRowStyle}" ItemsSource="{Binding MainInfoList}" GridLinesVisibility="Horizontal"  Margin="-1" CanUserSortColumns="False"
-                              CanUserAddRows="False" materialDesign:DataGridAssist.CellPadding="5" materialDesign:DataGridAssist.ColumnHeaderPadding="3"  AutoGenerateColumns="False">
+                        <DataGrid Grid.Row="1" ItemsSource="{Binding DataContext.CurrentSelectPack.MainInfoList, RelativeSource={RelativeSource AncestorType={x:Type local:MainWindow}}}" AutoGenerateColumns="False" CanUserAddRows="False" CanUserSortColumns="False"
+                                  materialDesign:DataGridAssist.CellPadding="5" materialDesign:DataGridAssist.ColumnHeaderPadding="3" Margin="-1">
                             <DataGrid.Columns>
-                                <DataGridTextColumn Header="名称" Width="1.2*"  IsReadOnly="True" Binding="{Binding VarNameUnit}"/>
-                                <DataGridTextColumn Header="值" Width="1*"  IsReadOnly="True"  Binding="{Binding VarDataValueStr}"/>
+                                <DataGridTextColumn Header="参数" Width="1.2*" IsReadOnly="True" Binding="{Binding VarNameUnit}"/>
+                                <DataGridTextColumn Header="值" Width="0.8*" IsReadOnly="True" Binding="{Binding VarDataValueStr}"/>
                             </DataGrid.Columns>
                         </DataGrid>
                     </Grid>
                 </materialDesign:Card>
 
-                <GridSplitter Grid.Column="1" Style="{StaticResource VerGridSplitterStyle}" />
+                <GridSplitter Grid.Row="0" Grid.RowSpan="3" Grid.Column="1" Style="{StaticResource VerGridSplitterStyle}"/>
 
-                <materialDesign:Card Grid.Column="2" VerticalAlignment="Stretch" Margin="2" materialDesign:ShadowAssist.ShadowDepth="Depth1" >
+                <!-- 右上：设备状态 -->
+                <materialDesign:Card Grid.Row="0" Grid.Column="2" Margin="2" materialDesign:ShadowAssist.ShadowDepth="Depth1">
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition/>
                         </Grid.RowDefinitions>
-                        <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="5,5,0,0">
-                            <materialDesign:PackIcon Kind="StateMachine" Foreground="{StaticResource MainColor}" VerticalAlignment="Center" Margin="2"  Height="22" Width="22"/>
-                            <TextBlock Text="状态信息"  Foreground="{StaticResource MainColor}" VerticalAlignment="Center" FontSize="16" Margin="2" />
+                        <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="8,6,0,6">
+                            <materialDesign:PackIcon Kind="StateMachine" Foreground="{StaticResource MainColor}" Height="22" Width="22"/>
+                            <TextBlock Text="设备状态" Foreground="{StaticResource MainColor}" VerticalAlignment="Center" FontSize="16" Margin="6,0,0,0"/>
                         </StackPanel>
-                        <DataGrid Grid.Row="1" x:Name="StatusInfoListView" RowStyle="{StaticResource SelfGridRowStyle}" ItemsSource="{Binding StatusList}" GridLinesVisibility="Horizontal"  Margin="-1" CanUserSortColumns="False"
-                              CanUserAddRows="False" materialDesign:DataGridAssist.CellPadding="5" materialDesign:DataGridAssist.ColumnHeaderPadding="3" AutoGenerateColumns="False">
+                        <DataGrid Grid.Row="1" ItemsSource="{Binding DataContext.CurrentSelectPack.StatusList, RelativeSource={RelativeSource AncestorType={x:Type local:MainWindow}}}" AutoGenerateColumns="False" CanUserAddRows="False" CanUserSortColumns="False"
+                                  materialDesign:DataGridAssist.CellPadding="5" materialDesign:DataGridAssist.ColumnHeaderPadding="3" Margin="-1">
                             <DataGrid.Columns>
-                                <DataGridTextColumn Header="名称" Width="1.2*"  IsReadOnly="True" Binding="{Binding VarName}"/>
-                                <DataGridTextColumn Header="值" Width="1*" IsReadOnly="True"   Binding="{Binding VarDataValueStr}"/>
+                                <DataGridTextColumn Header="状态项" Width="1.2*" IsReadOnly="True" Binding="{Binding VarName}"/>
+                                <DataGridTextColumn Header="值" Width="0.8*" IsReadOnly="True" Binding="{Binding VarDataValueStr}"/>
                             </DataGrid.Columns>
                         </DataGrid>
                     </Grid>
                 </materialDesign:Card>
 
-                <GridSplitter Grid.Column="3" Style="{StaticResource VerGridSplitterStyle}" />
+                <GridSplitter Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3" HorizontalAlignment="Stretch" Height="12" Style="{StaticResource HorGridSplitterStyle}"/>
 
-                <materialDesign:Card Grid.Column="4" VerticalAlignment="Stretch" Margin="2" materialDesign:ShadowAssist.ShadowDepth="Depth1" >
+                <!-- 左下：核心控制 -->
+                <materialDesign:Card Grid.Row="2" Grid.Column="0" Margin="2" materialDesign:ShadowAssist.ShadowDepth="Depth1">
+                    <Grid Margin="12">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="0,0,0,8">
+                            <materialDesign:PackIcon Kind="CarCruiseControl" Foreground="{StaticResource MainColor}" Height="22" Width="22"/>
+                            <TextBlock Text="核心控制" Foreground="{StaticResource MainColor}" VerticalAlignment="Center" FontSize="16" Margin="6,0,0,0"/>
+                        </StackPanel>
+
+                        <TextBlock Grid.Row="1" Text="设备选择" Margin="0,0,0,4"/>
+                        <ComboBox Grid.Row="1" Margin="70,0,0,8" Width="180"
+                                  ItemsSource="{Binding DataContext.PackDataModelList, RelativeSource={RelativeSource AncestorType={x:Type local:MainWindow}}}"
+                                  SelectedItem="{Binding DataContext.CurrentSelectPack, RelativeSource={RelativeSource AncestorType={x:Type local:MainWindow}}}">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{Binding PackName}"/>
+                                        <Image VerticalAlignment="Center" Margin="8,0,0,0" Source="Assets/online.png" Width="18" Height="18"
+                                               Visibility="{Binding IsOnline, ConverterParameter=FalseCollapsed, Converter={StaticResource vc}}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+
+                        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,4,0,0">
+                            <Button Width="120" ToolTip="打开控制参数窗体" Click="btnControl_Click">
+                                <StackPanel Orientation="Horizontal">
+                                    <materialDesign:PackIcon Kind="Tune"/>
+                                    <TextBlock Text="参数下发" Margin="6,0,0,0"/>
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+                </materialDesign:Card>
+
+                <!-- 右下：通信记录 -->
+                <materialDesign:Card Grid.Row="2" Grid.Column="2" Margin="2" materialDesign:ShadowAssist.ShadowDepth="Depth1">
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition/>
                         </Grid.RowDefinitions>
-                        <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="5,5,0,0">
-                            <materialDesign:PackIcon Kind="Battery100" Foreground="{StaticResource MainColor}" VerticalAlignment="Center" Margin="2"  Height="22" Width="22"/>
-                            <TextBlock Text="电芯电压"  Foreground="{StaticResource MainColor}" VerticalAlignment="Center" FontSize="16" Margin="2" />
+                        <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="8,6,0,6">
+                            <materialDesign:PackIcon Kind="ClipboardPulse" Foreground="{StaticResource MainColor}" Height="22" Width="22"/>
+                            <TextBlock Text="通信记录（实时）" Foreground="{StaticResource MainColor}" VerticalAlignment="Center" FontSize="16" Margin="6,0,0,0"/>
                         </StackPanel>
-                        <DataGrid Grid.Row="1" x:Name="CellVInfoListView" RowStyle="{StaticResource SelfGridRowStyle}" ItemsSource="{Binding CellVList}" GridLinesVisibility="Horizontal"  Margin="-1" CanUserSortColumns="False"
-                              CanUserAddRows="False" materialDesign:DataGridAssist.CellPadding="5" materialDesign:DataGridAssist.ColumnHeaderPadding="3"  AutoGenerateColumns="False">
+                        <DataGrid x:Name="RealtimeRecordGrid" Grid.Row="1" ItemsSource="{Binding DataContext.RecordFrameList, RelativeSource={RelativeSource AncestorType={x:Type local:MainWindow}}}" AutoGenerateColumns="False" CanUserAddRows="False" CanUserSortColumns="False"
+                                  materialDesign:DataGridAssist.CellPadding="4" materialDesign:DataGridAssist.ColumnHeaderPadding="3" Margin="-1">
                             <DataGrid.Columns>
-                                <DataGridTextColumn Header="名称" Width="1.2*"  IsReadOnly="True" Binding="{Binding VarNameUnit}"/>
-                                <DataGridTextColumn Header="值" Width="1*"  IsReadOnly="True"  Binding="{Binding VarDataValueStr}"/>
-                                <DataGridTextColumn Header="状态" Width="80"  IsReadOnly="True"  Binding="{Binding VarStatusInfo}"/>
+                                <DataGridTextColumn Header="时间/动作" Width="1.4*" IsReadOnly="True" Binding="{Binding ReqInfoText}"/>
+                                <DataGridTextColumn Header="结果" Width="0.8*" IsReadOnly="True" Binding="{Binding AckInfoText}"/>
+                                <DataGridTextColumn Header="请求帧" Width="1.4*" IsReadOnly="True" Binding="{Binding RequestText}"/>
+                                <DataGridTextColumn Header="响应帧" Width="1.4*" IsReadOnly="True" Binding="{Binding ResponseText}"/>
                             </DataGrid.Columns>
                         </DataGrid>
                     </Grid>
                 </materialDesign:Card>
-
-                <GridSplitter Grid.Column="5" Style="{StaticResource VerGridSplitterStyle}" />
-
-                <materialDesign:Card Grid.Column="6" VerticalAlignment="Stretch" Margin="2" materialDesign:ShadowAssist.ShadowDepth="Depth1" >
-                    <Grid>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition/>
-                        </Grid.RowDefinitions>
-                        <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="5,5,0,0">
-                            <materialDesign:PackIcon Kind="TemperatureCelsius" Foreground="{StaticResource MainColor}" VerticalAlignment="Center" Margin="2"  Height="22" Width="22"/>
-                            <TextBlock Text="电芯温度"  Foreground="{StaticResource MainColor}" VerticalAlignment="Center" FontSize="16" Margin="2" />
-                        </StackPanel>
-                        <DataGrid Grid.Row="1" x:Name="CellTInfoListView" RowStyle="{StaticResource SelfGridRowStyle}" ItemsSource="{Binding CellTList}" GridLinesVisibility="Horizontal"  Margin="-1" CanUserSortColumns="False"
-                              CanUserAddRows="False" materialDesign:DataGridAssist.CellPadding="5" materialDesign:DataGridAssist.ColumnHeaderPadding="3" AutoGenerateColumns="False">
-                            <DataGrid.Columns>
-                                <DataGridTextColumn Header="名称" Width="1.2*"  IsReadOnly="True" Binding="{Binding VarNameUnit}"/>
-                                <DataGridTextColumn Header="值" Width="1*"  IsReadOnly="True"  Binding="{Binding VarDataValueStr}"/>
-                            </DataGrid.Columns>
-                        </DataGrid>
-                    </Grid>
-                </materialDesign:Card>
-
             </Grid>
         </DockPanel>
     </materialDesign:DialogHost>

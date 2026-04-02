@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -19,6 +19,7 @@ using DataView.Views;
 using System.IO.Ports;
 using DataView.DataModel;
 using DataView.Common;
+using System.Collections.Specialized;
 
 namespace DataView
 {
@@ -58,6 +59,9 @@ namespace DataView
         {
             ComboBox_DropDownOpened(this, null);
             addressComboBox.SelectedIndex = mvm.GetFirstPackIndex() - 1;
+            // 保持主窗口 DataContext 为 MainViewModel，不切换
+            RealtimeRecordGrid.ItemsSource = mvm.RecordFrameList;
+            mvm.RecordFrameList.CollectionChanged += RecordFrameList_CollectionChanged;
         }
 
         private void ComboBox_DropDownOpened(object sender, EventArgs e)
@@ -101,12 +105,22 @@ namespace DataView
 
         private void MetroWindow_Closed(object sender, EventArgs e)
         {
+            mvm.RecordFrameList.CollectionChanged -= RecordFrameList_CollectionChanged;
             Application.Current.Shutdown();
         }
 
         private void AddressComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            MainGrid.DataContext = mvm.CurrentSelectPack;
+            // 不再改 MainGrid.DataContext，保持主窗口 DataContext 为 MainViewModel
+            // 这样所有绑定都基于同一个上下文，避免混乱
+        }
+
+        private void RecordFrameList_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
+        {
+            if (e.Action == NotifyCollectionChangedAction.Add && RealtimeRecordGrid.Items.Count > 0)
+            {
+                RealtimeRecordGrid.ScrollIntoView(RealtimeRecordGrid.Items[RealtimeRecordGrid.Items.Count - 1]);
+            }
         }
 
         private void addressComboBox_DropDownClosed(object sender, EventArgs e)
