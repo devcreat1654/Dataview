@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -32,6 +32,10 @@ namespace DataView
         /// 读输入寄存器
         /// </summary>
         public const byte ReadCommand = 0x04;
+        /// <summary>
+        /// 写单寄存器
+        /// </summary>
+        public const byte WriteSingleRegister = 0x06;
         /// <summary>
         /// 写多寄存器
         /// </summary>
@@ -224,6 +228,7 @@ namespace DataView
                         rtuFormat.AskNumber = requestFrame.AskNumber;
                         rtuFormat.INFO.AddRange(receivedBuff.Skip(3).Take(rtuFormat.LENGTH));
                         break;
+                    case RTUCommandClass.WriteSingleRegister:
                     case RTUCommandClass.WriteCommand:
                     case RTUCommandClass.WriteCoilStatus:
                         rtuFormat.BeginningAddress = (ushort)((receivedBuff[2] << 8) + receivedBuff[3]);
@@ -288,6 +293,7 @@ namespace DataView
                 case RTUCommandClass.ReadCoilStatus:
                     AckTotalLength = 5 + (AskNumber % 8 == 0 ? AskNumber / 8 : (AskNumber / 8 + 1));
                     break;
+                case RTUCommandClass.WriteSingleRegister:
                 case RTUCommandClass.WriteCommand:
                 case RTUCommandClass.WriteCoilStatus:
                     AckTotalLength = 8;

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -46,6 +46,7 @@ namespace DataView.DataBLL
 
                 foreach (var item in packItemsList)
                 {
+                    ApplyAblationSemantic(item);
                     InitRealTimeRecordDataTable(item);
                 }
             }
@@ -71,7 +72,7 @@ namespace DataView.DataBLL
                 else if (strName == "CoilInfoNum")
                 {
                     AckLengthClass.CoilInfoNum = Convert.ToByte(dr["attributeValue"]);
-                }               
+                }
             }
         }
 
@@ -102,7 +103,7 @@ namespace DataView.DataBLL
                     }
                     else if (newVar.VarDataType == "ControlInfo")
                     {
-                        pack.ControlList.Add(newVar);                                           
+                        pack.ControlList.Add(newVar);
                     }
                     else if (newVar.VarDataType == "LinkInfo")
                     {
@@ -135,7 +136,7 @@ namespace DataView.DataBLL
                     }
                 }
             }
-            
+
         }
 
         private static void LoadCoilDataDefine(DataTable dt)
@@ -191,6 +192,40 @@ namespace DataView.DataBLL
                 existVar = null;
 
             return existVar;
+        }
+
+        /// <summary>
+        /// 应用消融设备语义映射（第二刀：仅改显示语义，不改通信内核）
+        /// </summary>
+        private static void ApplyAblationSemantic(PackDataModel pm)
+        {
+            pm.PackName = $"通道 #{pm.PackID:00}";
+
+            if (pm.MainInfoList.Count > 0)
+            {
+                pm.MainInfoList[0].VarName = "设备状态";
+                pm.MainInfoList[0].VarUnit = "-";
+            }
+            if (pm.MainInfoList.Count > 1)
+            {
+                pm.MainInfoList[1].VarName = "输出功率";
+                pm.MainInfoList[1].VarUnit = "W";
+            }
+            if (pm.MainInfoList.Count > 2)
+            {
+                pm.MainInfoList[2].VarName = "阻抗";
+                pm.MainInfoList[2].VarUnit = "Ω";
+            }
+            if (pm.MainInfoList.Count > 3)
+            {
+                pm.MainInfoList[3].VarName = "探头温度";
+                pm.MainInfoList[3].VarUnit = "℃";
+            }
+            if (pm.MainInfoList.Count > 4)
+            {
+                pm.MainInfoList[4].VarName = "累计能量";
+                pm.MainInfoList[4].VarUnit = "J";
+            }
         }
 
         /// <summary>

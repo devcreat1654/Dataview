@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -273,6 +273,206 @@ namespace DataView.ViewModel
         /// <summary>
         /// 开启串口设备命令
         /// </summary>
+        /// <summary>
+        /// 手动下发：从站地址
+        /// </summary>
+        public string ManualSlaveAddress { get; set; } = "1";
+
+        /// <summary>
+        /// 手动下发：功能码（06/10）
+        /// </summary>
+        public string ManualFunctionCode { get; set; } = "06";
+
+        /// <summary>
+        /// 手动下发：起始地址
+        /// </summary>
+        public string ManualStartAddress { get; set; } = "0";
+
+        /// <summary>
+        /// 手动下发：值（06=单值，10=逗号分隔多值）
+        /// </summary>
+        public string ManualWriteValues { get; set; } = "0";
+
+        public ICommand ManualWriteCommand => new DelegateCommand(obj =>
+        {
+            try
+            {
+                if (!byte.TryParse(ManualSlaveAddress, out var slave))
+                {
+                    MessageBox.Show("从站地址格式错误", "提示", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+                if (!ushort.TryParse(ManualStartAddress, out var address))
+                {
+                    MessageBox.Show("起始地址格式错误", "提示", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                var code = (ManualFunctionCode ?? string.Empty).Trim().ToUpper();
+                if (code == "06")
+                {
+                    if (!ushort.TryParse((ManualWriteValues ?? string.Empty).Trim(), out var value))
+                    {
+                        MessageBox.Show("06 功能码只支持单个十进制数值", "提示", MessageBoxButton.OK, MessageBoxImage.Warning);
+                        return;
+                    }
+
+                    var frame = new RTUDataFrame(slave, RTUCommandClass.WriteSingleRegister, address, value);
+                    frame.Comment = $"手动下发 单寄存器 Addr={address}, Value={value}(通道#{slave})";
+                    FramesEnterQueue(frame);
+                }
+                else if (code == "10")
+                {
+                    var parts = (ManualWriteValues ?? string.Empty)
+                        .Split(new[] { ',', '，' }, StringSplitOptions.RemoveEmptyEntries)
+                        .Select(_ => _.Trim()).Where(_ => _.Length > 0).ToList();
+                    if (parts.Count == 0)
+                    {
+                        MessageBox.Show("10 功能码请输入一个或多个数值（逗号分隔）", "提示", MessageBoxButton.OK, MessageBoxImage.Warning);
+                        return;
+                    }
+
+                    var paraArray = new List<SendParaInfo>();
+                    foreach (var part in parts)
+                    {
+                        if (!ushort.TryParse(part, out var v))
+                        {
+                            MessageBox.Show($"数值格式错误: {part}", "提示", MessageBoxButton.OK, MessageBoxImage.Warning);
+                            return;
+                        }
+                        paraArray.Add(new SendParaInfo { Value = v, ByteNum = 2 });
+                    }
+
+                    var frame = new RTUDataFrame(slave, RTUCommandClass.WriteCommand, address, (ushort)paraArray.Count, paraArray.ToArray());
+                    frame.Comment = $"手动下发 多寄存器 Addr={address}, Count={paraArray.Count}(通道#{slave})";
+                    FramesEnterQueue(frame);
+                }
+                else
+                {
+                    MessageBox.Show("当前仅支持功能码 06 / 10", "提示", MessageBoxButton.OK, MessageBoxImage.Warning);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        });
+
+        public ICommand ManualHexWriteCommand => new DelegateCommand(obj =>
+        {
+            try
+            {
+                if (!TryBuildFrameFromHex(ManualHexFrame, out var frame, out var err))
+                {
+                    MessageBox.Show(err, "提示", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                frame.Comment = "手动下发 HEX原始帧";
+                FramesEnterQueue(frame);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "提示", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        });
+
+        /// <summary>
+        /// HEX原始帧（示例：01 06 00 00 01 F4）
+        /// </summary>
+        public string ManualHexFrame { get; set; } = "01 06 00 00 00 01";
+
+        private bool TryBuildFrameFromHex(string hexText, out RTUDataFrame frame, out string err)
+        {
+            frame = null;
+            err = string.Empty;
+
+            var txt = (hexText ?? string.Empty).Trim();
+            if (txt.Length == 0)
+            {
+                err = "请输入HEX帧";
+                return false;
+            }
+
+            var parts = txt.Split(new[] { ' ', ',', '，', '-' }, StringSplitOptions.RemoveEmptyEntries);
+            var bytes = new List<byte>();
+            foreach (var p in parts)
+            {
+                try
+                {
+                    bytes.Add(Convert.ToByte(p, 16));
+                }
+                catch
+                {
+                    err = $"HEX格式错误: {p}";
+                    return false;
+                }
+            }
+
+            if (bytes.Count < 6)
+            {
+                err = "HEX帧长度不足，至少应包含地址、功能码、地址/数量字段";
+                return false;
+            }
+
+            var slave = bytes[0];
+            var cmd = bytes[1];
+            var start = (ushort)((bytes[2] << 8) + bytes[3]);
+
+            if (cmd == RTUCommandClass.WriteSingleRegister)
+            {
+                var value = (ushort)((bytes[4] << 8) + bytes[5]);
+                frame = new RTUDataFrame(slave, cmd, start, value);
+                return true;
+            }
+
+            if (cmd == RTUCommandClass.WriteCommand)
+            {
+                if (bytes.Count < 7)
+                {
+                    err = "10帧长度不足";
+                    return false;
+                }
+                var qty = (ushort)((bytes[4] << 8) + bytes[5]);
+                var byteCount = bytes[6];
+                if (bytes.Count < 7 + byteCount)
+                {
+                    err = "10帧数据段长度不足";
+                    return false;
+                }
+                if (byteCount % 2 != 0)
+                {
+                    err = "10帧字节数必须为偶数";
+                    return false;
+                }
+
+                var paraArray = new List<SendParaInfo>();
+                for (int i = 0; i < byteCount; i += 2)
+                {
+                    var v = (ushort)((bytes[7 + i] << 8) + bytes[7 + i + 1]);
+                    paraArray.Add(new SendParaInfo { Value = v, ByteNum = 2 });
+                }
+                if (qty != paraArray.Count)
+                {
+                    err = "10帧数量字段与数据个数不一致";
+                    return false;
+                }
+
+                frame = new RTUDataFrame(slave, cmd, start, qty, paraArray.ToArray());
+                return true;
+            }
+
+            if (cmd == RTUCommandClass.ReadHoldingCommand || cmd == RTUCommandClass.ReadCommand || cmd == RTUCommandClass.ReadCoilStatus)
+            {
+                var ask = (ushort)((bytes[4] << 8) + bytes[5]);
+                frame = new RTUDataFrame(slave, cmd, start, ask);
+                return true;
+            }
+
+            err = "当前HEX模式仅支持 01/03/04/06/10";
+            return false;
+        }
+
         public ICommand OperatePortCommand => new DelegateCommand(obj => OperatePort((bool)obj));
         public bool OperatePort(bool actionSign)
         {
@@ -471,7 +671,7 @@ namespace DataView.ViewModel
                     {
                         for (int i = PackDataModelList.Count + 1; i <= value; i++)
                         {
-                            PackDataModelList.Add(new PackDataModel("Pack #" + i.ToString().PadLeft(2, '0'), i));
+                            PackDataModelList.Add(new PackDataModel("通道 #" + i.ToString().PadLeft(2, '0'), i));
                         }
                     }
                 }
@@ -1001,13 +1201,13 @@ namespace DataView.ViewModel
                 if (ackError != "")
                 {
                     record.ResponseText = ackStr;
-                    record.AckInfoText = "BMS response Error : " + ackError;
+                    record.AckInfoText = "设备响应异常 : " + ackError;
                     record.IsAckError = true;
                 }
                 else
                 {
                     record.ResponseText = ackStr;
-                    record.AckInfoText = "BMS response OK";
+                    record.AckInfoText = "设备响应正常";
                     record.IsAckError = false;
                 }
                 if (RecordFrameList.Count > 1000)

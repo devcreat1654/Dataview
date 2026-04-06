@@ -1,38 +1,40 @@
-﻿<Metro:MetroWindow x:Class="DataView.Views.ControlWindow"
+<Metro:MetroWindow x:Class="DataView.Views.ControlWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:Metro="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
         xmlns:materialDesign ="http://materialdesigninxaml.net/winfx/xaml/themes"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:DataView.Views"
         xmlns:common="clr-namespace:DataView.Common"
         mc:Ignorable="d" WindowStartupLocation="CenterOwner"
-        materialDesign:ShadowAssist.CacheMode="{x:Null}" 
-        materialDesign:ShadowAssist.ShadowDepth="Depth3" Closed="MetroWindow_Closed" 
-        Title="控制窗体" Height="500" Width="450">
+        materialDesign:ShadowAssist.CacheMode="{x:Null}"
+        materialDesign:ShadowAssist.ShadowDepth="Depth3" Closed="MetroWindow_Closed"
+        Title="参数下发" Height="560" Width="760">
     <Metro:MetroWindow.IconTemplate>
         <DataTemplate>
             <Image Source="../monitor.ico"/>
         </DataTemplate>
     </Metro:MetroWindow.IconTemplate>
+
     <Metro:MetroWindow.Resources>
         <DataTemplate x:Key="OnOffTemplate">
-            <ToggleButton  Margin="0,0,30,0"  Command="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Metro:MetroWindow}}, Path=DataContext.ControlCommand}" 
-                      CommandParameter="{Binding VarSqlKey}" HorizontalAlignment="Right" VerticalAlignment="Center" IsChecked="{Binding VarDataValue, Mode=TwoWay, Converter={StaticResource bc}}"
-                          Style="{StaticResource MaterialDesignSwitchDarkToggleButton}" />
+            <ToggleButton Margin="0,0,30,0"
+                      Command="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Metro:MetroWindow}}, Path=DataContext.ControlCommand}"
+                      CommandParameter="{Binding VarSqlKey}" HorizontalAlignment="Right" VerticalAlignment="Center"
+                      IsChecked="{Binding VarDataValue, Mode=TwoWay, Converter={StaticResource bc}}"
+                      Style="{StaticResource MaterialDesignSwitchDarkToggleButton}" />
         </DataTemplate>
         <DataTemplate x:Key="NormalTemplate">
-            <Button Margin="0,0,30,0" Width="40" Height="20" HorizontalAlignment="Right"  VerticalAlignment="Center" 
+            <Button Margin="0,0,30,0" Width="40" Height="20" HorizontalAlignment="Right" VerticalAlignment="Center"
                     Command="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Metro:MetroWindow}}, Path=DataContext.ControlCommand}"
                     CommandParameter="{Binding VarSqlKey}">
                 <materialDesign:PackIcon Kind="Download" Width="18" Height="18" HorizontalAlignment="Center"/>
             </Button>
         </DataTemplate>
         <DataTemplate x:Key="DigitalTemplate">
-            <StackPanel Margin="0,0,30,0"  Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right" >
+            <StackPanel Margin="0,0,30,0" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
                 <TextBox Text="{Binding VarDataValue,Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" HorizontalContentAlignment="Center" Width="130" VerticalAlignment="Center"/>
-                <Button Width="40" Height="20" 
+                <Button Width="40" Height="20"
                         Command="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Metro:MetroWindow}}, Path=DataContext.ControlCommand}"
                         CommandParameter="{Binding VarSqlKey}">
                     <materialDesign:PackIcon Kind="Download" Width="18" Height="18" HorizontalAlignment="Center"/>
@@ -40,9 +42,9 @@
             </StackPanel>
         </DataTemplate>
         <DataTemplate x:Key="DateTimeTemplate">
-            <StackPanel Margin="0,0,30,0"  Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right" >
-                <DatePickerTextBox  Text="{Binding VarDataValueStr,Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="130" HorizontalContentAlignment="Center" VerticalAlignment="Center"/>
-                <Button Width="40" Height="20" 
+            <StackPanel Margin="0,0,30,0" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
+                <DatePickerTextBox Text="{Binding VarDataValueStr,Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="130" HorizontalContentAlignment="Center" VerticalAlignment="Center"/>
+                <Button Width="40" Height="20"
                         Command="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Metro:MetroWindow}}, Path=DataContext.ControlCommand}"
                         CommandParameter="{Binding VarSqlKey}">
                     <materialDesign:PackIcon Kind="Download" Width="18" Height="18" HorizontalAlignment="Center"/>
@@ -50,81 +52,65 @@
             </StackPanel>
         </DataTemplate>
         <common:OperateSelector x:Key="OperateSelector"
-                                               OnOffTemplate="{StaticResource OnOffTemplate}"
-                                               NormalTemplate="{StaticResource NormalTemplate}"
-                                               DigitalTemplate="{StaticResource DigitalTemplate}"
-                                               DateTimeTemplate="{StaticResource DateTimeTemplate}"/>
-
+                                OnOffTemplate="{StaticResource OnOffTemplate}"
+                                NormalTemplate="{StaticResource NormalTemplate}"
+                                DigitalTemplate="{StaticResource DigitalTemplate}"
+                                DateTimeTemplate="{StaticResource DateTimeTemplate}"/>
     </Metro:MetroWindow.Resources>
-    <!--<ScrollViewer VerticalScrollBarVisibility="Auto">
-        <Grid Margin="30,10,20,10">
-            <Grid.RowDefinitions>
-                <RowDefinition/>
-                <RowDefinition/>
-                <RowDefinition/>
-                <RowDefinition/>
-                <RowDefinition/>
-                <RowDefinition/>
-            </Grid.RowDefinitions>
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition/>
-            </Grid.ColumnDefinitions>
-            <TextBlock Text="充电MOS使能" Margin="5" Grid.Row="0" VerticalAlignment="Center"/>
-            <TextBlock Text="放电MOS使能" Margin="5" Grid.Row="1" VerticalAlignment="Center"/>
-            <TextBlock Text="充电MOS控制" Margin="5" Grid.Row="2" VerticalAlignment="Center"/>
-            <TextBlock Text="放电MOS控制" Margin="5" Grid.Row="3" VerticalAlignment="Center"/>
-            <TextBlock Text="休眠控制" Margin="5" Grid.Row="4" VerticalAlignment="Center"/>
-            <TextBox x:Name="TxbAwaken" Grid.Row="5" Margin="5"
-                Style="{StaticResource MaterialDesignFloatingHintTextBox}"
-                materialDesign:HintAssist.Hint="唤醒周期"
-                Text="{Binding AwakenTimeData,Mode=OneWayToSource, UpdateSourceTrigger=PropertyChanged}"
-                VerticalAlignment="Center" />
 
-            <ToggleButton x:Name="TlbChgMosEnable" Margin="30,0,0,0" Command="{Binding EnableChgMOSCommand}" Grid.Column="1"
-                      CommandParameter="{Binding RelativeSource={RelativeSource Mode=Self}, Path=IsChecked}" HorizontalAlignment="Left"
-                          Style="{StaticResource MaterialDesignSwitchDarkToggleButton}" ToolTip="充电MOS使能"/>
-
-            <ToggleButton x:Name="TlbDisChgMosEnable" Margin="30,0,0,0" Command="{Binding EnableDisChgMOSCommand}" Grid.Row="1" Grid.Column="1"
-                      CommandParameter="{Binding RelativeSource={RelativeSource Mode=Self}, Path=IsChecked}" HorizontalAlignment="Left"
-                          Style="{StaticResource MaterialDesignSwitchDarkToggleButton}" ToolTip="放电MOS使能"/>
-
-            <ToggleButton x:Name="TlbChgMosControl" Margin="30,0,0,0" Command="{Binding ControlChgMOSCommand}" Grid.Column="1" Grid.Row="2"
-                      CommandParameter="{Binding RelativeSource={RelativeSource Mode=Self}, Path=IsChecked}" HorizontalAlignment="Left"
-                          Style="{StaticResource MaterialDesignSwitchDarkToggleButton}" ToolTip="充电MOS控制"/>
-
-            <ToggleButton x:Name="TlbDisChgMosControl" Margin="30,0,0,0" Command="{Binding ControlDisChgMOSCommand}" Grid.Row="3" Grid.Column="1"
-                      CommandParameter="{Binding RelativeSource={RelativeSource Mode=Self}, Path=IsChecked}" HorizontalAlignment="Left"
-                          Style="{StaticResource MaterialDesignSwitchDarkToggleButton}" ToolTip="放电MOS控制"/>
-
-            <Button x:Name="btnSleepControl" ToolTip="休眠控制" Margin="30,0,0,0" Width="60" Height="25" HorizontalAlignment="Left"
-                    Grid.Row="4" Grid.Column="1" Command="{Binding SleepBMSCommand}">
-                <materialDesign:PackIcon Kind="Sleep"/>
-            </Button>
-
-            <Button x:Name="btAwakenControl" Content="设置" Margin="30,0,0,0" Width="60" Height="25" HorizontalAlignment="Left"
-                    Grid.Row="5" Grid.Column="1" Command="{Binding AwakenTimeCommand}">
-            </Button>
-
-        </Grid>
-    </ScrollViewer>-->
     <Grid Margin="25,10,25,10">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
-            <RowDefinition/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
+
         <Grid>
-            <CheckBox Content="同步更新" IsChecked="{Binding IsRefreshControlData, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Left"/>
-            <CheckBox Content="广播发送" IsChecked="{Binding IsAiringControl, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Right"/>
+            <CheckBox Content="自动同步参数" IsChecked="{Binding IsRefreshControlData, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Left"/>
+            <CheckBox Content="广播下发" IsChecked="{Binding IsAiringControl, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Right"/>
         </Grid>
-        <DataGrid Grid.Row="1" x:Name="ControlListView" GridLinesVisibility="Horizontal"   CanUserSortColumns="False"
-                              CanUserAddRows="False"  materialDesign:DataGridAssist.CellPadding="5" RowStyle="{StaticResource SelfGridRowStyle}"
-              materialDesign:DataGridAssist.ColumnHeaderPadding="3" AutoGenerateColumns="False">
+
+        <DataGrid Grid.Row="1" x:Name="ControlListView" ItemsSource="{Binding CurrentSelectPack.ControlList}" GridLinesVisibility="Horizontal" CanUserSortColumns="False"
+                  CanUserAddRows="False" materialDesign:DataGridAssist.CellPadding="5" RowStyle="{StaticResource SelfGridRowStyle}"
+                  materialDesign:DataGridAssist.ColumnHeaderPadding="3" AutoGenerateColumns="False">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="名称" Width="130"  IsReadOnly="True" Binding="{Binding VarName}"/>
-                <DataGridTemplateColumn Header="操作" Width="1*" CellTemplateSelector="{StaticResource OperateSelector}">
-                </DataGridTemplateColumn>
+                <DataGridTextColumn Header="参数项" Width="220" IsReadOnly="True" Binding="{Binding VarName}"/>
+                <DataGridTemplateColumn Header="下发" Width="*" CellTemplateSelector="{StaticResource OperateSelector}"/>
             </DataGrid.Columns>
         </DataGrid>
+
+        <materialDesign:Card Grid.Row="2" Margin="0,10,0,0" Padding="10" materialDesign:ShadowAssist.ShadowDepth="Depth1">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Text="手动下发（调试模式）" FontWeight="SemiBold" Margin="0,0,0,8"/>
+
+                <StackPanel Grid.Row="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="从站" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                    <TextBox Width="45" Text="{Binding ManualSlaveAddress, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,8,0"/>
+
+                    <TextBlock Text="功能码" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                    <TextBox Width="60" Text="{Binding ManualFunctionCode, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,8,0" ToolTip="仅支持 06 / 10"/>
+
+                    <TextBlock Text="地址" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                    <TextBox Width="60" Text="{Binding ManualStartAddress, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,8,0"/>
+
+                    <TextBlock Text="值" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                    <TextBox Width="180" Text="{Binding ManualWriteValues, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,8,0" ToolTip="06: 单值；10: 逗号分隔多值"/>
+
+                    <Button Content="发送" Width="72" Command="{Binding ManualWriteCommand}"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,10,0,0" VerticalAlignment="Center">
+                    <TextBlock Text="HEX原始帧" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                    <TextBox Width="520" Text="{Binding ManualHexFrame, UpdateSourceTrigger=PropertyChanged}" ToolTip="输入示例：01 06 00 00 01 F4（无需CRC）" Margin="0,0,8,0"/>
+                    <Button Content="HEX发送" Width="90" Command="{Binding ManualHexWriteCommand}"/>
+                </StackPanel>
+            </Grid>
+        </materialDesign:Card>
     </Grid>
 </Metro:MetroWindow>

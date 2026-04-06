@@ -83,10 +83,10 @@
 
                         <Separator />
 
-                        <Button x:Name="btnControl" ToolTip="控制窗体" Margin="5,0,0,0"  Click="btnControl_Click">
+                        <Button x:Name="btnControl" ToolTip="参数下发窗体" Margin="5,0,0,0"  Click="btnControl_Click">
                             <StackPanel Orientation="Horizontal" >
-                                <materialDesign:PackIcon Kind="CarCruiseControl"/>
-                                <TextBlock Text="控制窗体" VerticalAlignment="Center"/>
+                                <materialDesign:PackIcon Kind="Tune"/>
+                                <TextBlock Text="参数下发" VerticalAlignment="Center"/>
                             </StackPanel>
                         </Button>
                         

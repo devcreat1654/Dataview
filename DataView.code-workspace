@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../桌面/肝脏消融界面"
+		}
+	],
+	"settings": {
+		"cursor.general.disableHttp2": true
+	}
+}
